@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FileDropzone } from "./FileDropzone";
 import { StatusPanel } from "./StatusPanel";
 import type { FaxStatus } from "@/lib/fax/types";
@@ -20,6 +20,12 @@ export function FaxForm() {
   function stopPolling() {
     if (pollRef.current) { clearInterval(pollRef.current); pollRef.current = null; }
   }
+
+  useEffect(() => {
+    return () => {
+      if (pollRef.current) clearInterval(pollRef.current);
+    };
+  }, []);
 
   function poll(jobId: string) {
     stopPolling();
