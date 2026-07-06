@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { handleFaxPost } from "./route";
+import { handleFaxPost } from "@/lib/fax/handle-fax-post";
 
 function formWith(fields: Record<string, string>, file?: { name: string; type: string; bytes: Uint8Array }) {
   const fd = new FormData();
