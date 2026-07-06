@@ -1,0 +1,10 @@
+node_modules
+.next
+.git
+.github
+npm-debug.log
+docs
+.superpowers
+*.md
+.env*
+.DS_Store
