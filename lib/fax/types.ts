@@ -1,0 +1,29 @@
+export type FaxStatus = "pending" | "sending" | "success" | "failed";
+
+export interface FaxSendInput {
+  to: string;
+  file: Buffer;
+  filename: string;
+}
+
+export interface FaxSendResult {
+  jobId: string;
+}
+
+export interface FaxStatusResult {
+  status: FaxStatus;
+  reason?: string;
+}
+
+export interface FaxProvider {
+  send(input: FaxSendInput): Promise<FaxSendResult>;
+  getStatus(jobId: string): Promise<FaxStatusResult>;
+}
+
+export interface FaxJob {
+  jobId: string;
+  to: string;
+  status: FaxStatus;
+  reason?: string;
+  createdAt: number;
+}
