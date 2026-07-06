@@ -9,6 +9,7 @@ export async function POST(req: NextRequest) {
     const { status, body } = await handleFaxPost(form);
     return NextResponse.json(body, { status });
   } catch (err) {
+    console.error("fax POST failed:", err);
     return NextResponse.json(
       { error: "전송 처리 중 오류가 발생했습니다." },
       { status: 500 }

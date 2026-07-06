@@ -30,6 +30,13 @@ describe("handleFaxPost", () => {
     expect(res.status).toBe(400);
   });
 
+  it("rejects text mode with text longer than 50000 characters", async () => {
+    const res = await handleFaxPost(
+      formWith({ to: "02-1234-5678", mode: "text", text: "가".repeat(50001) })
+    );
+    expect(res.status).toBe(400);
+  });
+
   it("rejects file mode with disallowed type", async () => {
     const res = await handleFaxPost(
       formWith({ to: "02-1234-5678", mode: "file" }, { name: "a.txt", type: "text/plain", bytes: new Uint8Array([1, 2]) })

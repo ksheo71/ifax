@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getFaxProvider } from "@/lib/fax";
-import { getJob, updateJob } from "@/lib/store";
+import { getJob } from "@/lib/store";
 
 export const runtime = "nodejs";
 
@@ -15,6 +15,5 @@ export async function GET(
   }
   const provider = getFaxProvider();
   const status = await provider.getStatus(id);
-  updateJob(id, { status: status.status, reason: status.reason });
   return NextResponse.json({ status: status.status, reason: status.reason });
 }

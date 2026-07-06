@@ -1,4 +1,4 @@
-import { validateFaxNumber, validateFile } from "@/lib/validation";
+import { validateFaxNumber, validateFile, MAX_TEXT_LENGTH } from "@/lib/validation";
 import { textToPdf } from "@/lib/text-to-pdf";
 import { getFaxProvider } from "@/lib/fax";
 import { createJob } from "@/lib/store";
@@ -18,6 +18,9 @@ export async function handleFaxPost(
     const text = String(form.get("text") ?? "");
     if (text.trim().length === 0) {
       return { status: 400, body: { error: "보낼 텍스트를 입력해주세요." } };
+    }
+    if (text.length > MAX_TEXT_LENGTH) {
+      return { status: 400, body: { error: "텍스트가 너무 깁니다. 5만 자 이내로 입력해주세요." } };
     }
     fileBuf = await textToPdf(text);
     filename = "document.pdf";
