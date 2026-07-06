@@ -1,3 +1,9 @@
+import { FaxForm } from "@/components/FaxForm";
+
 export default function Home() {
-  return <main>iFax</main>;
+  return (
+    <main>
+      <FaxForm />
+    </main>
+  );
 }
