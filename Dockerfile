@@ -6,6 +6,9 @@
 # ---- 빌드 단계 ----
 FROM node:22-alpine AS build
 WORKDIR /app
+# @napi-rs/canvas(musl native binding) 등 platform-specific optional dependency가
+# alpine(musl) 환경에서 올바르게 설치되도록 컨테이너 내부에서 npm ci 실행.
+RUN apk add --no-cache libc6-compat
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
@@ -18,11 +21,19 @@ ENV NODE_ENV=production
 ENV PORT=5001
 ENV HOSTNAME=0.0.0.0
 
-# standalone 서버 + 정적 자산. self-contained (node_modules 최소 포함).
+# @napi-rs/canvas(musl native binding) 로드에 필요.
+RUN apk add --no-cache libc6-compat
+
+# standalone 서버 + 정적 자산
 COPY --from=build /app/.next/standalone ./
 COPY --from=build /app/.next/static ./.next/static
 # 텍스트→PDF 변환에 필요한 한글 폰트. 런타임에 process.cwd()/assets/fonts 에서 읽는다.
 COPY --from=build /app/assets ./assets
+# native 모듈(@napi-rs/canvas)과 pdf-to-img/pdfjs 런타임 보장:
+# standalone 트레이싱이 native .node 바이너리를 놓칠 수 있어 명시적으로 덮어쓴다.
+COPY --from=build /app/node_modules/@napi-rs ./node_modules/@napi-rs
+COPY --from=build /app/node_modules/pdf-to-img ./node_modules/pdf-to-img
+COPY --from=build /app/node_modules/pdfjs-dist ./node_modules/pdfjs-dist
 
 EXPOSE 5001
 CMD ["node", "server.js"]
