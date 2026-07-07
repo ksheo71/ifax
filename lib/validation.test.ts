@@ -35,3 +35,37 @@ describe("validateFile", () => {
     expect(validateFile({ type: "application/pdf", size: 11 * 1024 * 1024 }).ok).toBe(false);
   });
 });
+
+import {
+  validateEmail,
+  MAX_SUBJECT_LENGTH,
+  MAX_MESSAGE_LENGTH,
+  MAX_EMAIL_PAGES,
+  MAX_EMAIL_ATTACHMENT_BYTES,
+} from "./validation";
+
+describe("validateEmail", () => {
+  it("accepts a normal address", () => {
+    expect(validateEmail("someone@example.com")).toEqual({ ok: true, value: "someone@example.com" });
+  });
+  it("trims surrounding whitespace", () => {
+    expect(validateEmail("  a@b.co ")).toEqual({ ok: true, value: "a@b.co" });
+  });
+  it("rejects empty", () => {
+    expect(validateEmail("").ok).toBe(false);
+  });
+  it("rejects missing @ or domain", () => {
+    expect(validateEmail("nope").ok).toBe(false);
+    expect(validateEmail("a@b").ok).toBe(false);
+    expect(validateEmail("a b@c.com").ok).toBe(false);
+  });
+});
+
+describe("email constants", () => {
+  it("are the agreed limits", () => {
+    expect(MAX_SUBJECT_LENGTH).toBe(200);
+    expect(MAX_MESSAGE_LENGTH).toBe(2000);
+    expect(MAX_EMAIL_PAGES).toBe(20);
+    expect(MAX_EMAIL_ATTACHMENT_BYTES).toBe(20 * 1024 * 1024);
+  });
+});

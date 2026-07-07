@@ -28,3 +28,19 @@ export function validateFile(
   }
   return { ok: true };
 }
+
+export const MAX_SUBJECT_LENGTH = 200;
+export const MAX_MESSAGE_LENGTH = 2000;
+export const MAX_EMAIL_PAGES = 20;
+export const MAX_EMAIL_ATTACHMENT_BYTES = 20 * 1024 * 1024;
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export function validateEmail(
+  raw: string
+): { ok: true; value: string } | { ok: false; error: string } {
+  const value = raw.trim();
+  if (value.length === 0) return { ok: false, error: "받는 사람 이메일을 입력해주세요." };
+  if (!EMAIL_RE.test(value)) return { ok: false, error: "올바른 이메일 주소가 아닙니다." };
+  return { ok: true, value };
+}
