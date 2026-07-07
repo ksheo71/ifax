@@ -20,8 +20,11 @@ export interface FaxProvider {
   getStatus(jobId: string): Promise<FaxStatusResult>;
 }
 
-export interface FaxJob {
+export type Channel = "fax" | "email";
+
+export interface DeliveryJob {
   jobId: string;
+  channel: Channel;
   to: string;
   status: FaxStatus;
   reason?: string;

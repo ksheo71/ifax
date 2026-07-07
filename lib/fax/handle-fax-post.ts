@@ -37,6 +37,6 @@ export async function handleFaxPost(
 
   const provider = getFaxProvider();
   const { jobId } = await provider.send({ to: numberCheck.value, file: fileBuf, filename });
-  createJob({ jobId, to: numberCheck.value, status: "sending", createdAt: Date.now() });
+  createJob({ jobId, channel: "fax", to: numberCheck.value, status: "sending", createdAt: Date.now() });
   return { status: 201, body: { jobId } };
 }
