@@ -40,6 +40,13 @@ export function SendForm() {
     }, 1500);
   }
 
+  function switchChannel(next: Channel) {
+    if (next === channel) return;
+    setChannel(next);
+    setTo("");
+    setError(null);
+  }
+
   function validateRecipient(): string | null {
     if (channel === "fax") {
       if (to.replace(/\D/g, "").length < 8) return "올바른 팩스번호를 입력해주세요.";
@@ -85,8 +92,8 @@ export function SendForm() {
       <h1 style={{ fontSize: 22 }}>📠 문서 보내기</h1>
 
       <div style={{ display: "flex", gap: 8, marginTop: 16 }}>
-        <button type="button" onClick={() => setChannel("fax")} aria-pressed={channel === "fax"} style={tab(channel === "fax")}>팩스</button>
-        <button type="button" onClick={() => setChannel("email")} aria-pressed={channel === "email"} style={tab(channel === "email")}>이메일</button>
+        <button type="button" onClick={() => switchChannel("fax")} aria-pressed={channel === "fax"} style={tab(channel === "fax")}>팩스</button>
+        <button type="button" onClick={() => switchChannel("email")} aria-pressed={channel === "email"} style={tab(channel === "email")}>이메일</button>
       </div>
 
       {channel === "fax" ? (
@@ -94,8 +101,8 @@ export function SendForm() {
       ) : (
         <>
           <input placeholder="받는 이메일" value={to} onChange={(e) => setTo(e.target.value)} style={inputStyle} />
-          <input placeholder="제목 (선택)" value={subject} onChange={(e) => setSubject(e.target.value)} style={inputStyle} />
-          <input placeholder="메시지 (선택)" value={message} onChange={(e) => setMessage(e.target.value)} style={inputStyle} />
+          <input placeholder="제목 (선택)" value={subject} onChange={(e) => setSubject(e.target.value)} maxLength={200} style={inputStyle} />
+          <input placeholder="메시지 (선택)" value={message} onChange={(e) => setMessage(e.target.value)} maxLength={2000} style={inputStyle} />
         </>
       )}
 

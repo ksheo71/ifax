@@ -58,7 +58,7 @@ async function handleEmail(form: FormData): Promise<HandlerResult> {
     if (e instanceof PageLimitError) {
       return { status: 400, body: { error: `문서가 너무 깁니다. 최대 ${MAX_EMAIL_PAGES}페이지까지 보낼 수 있습니다.` } };
     }
-    throw e;
+    return { status: 400, body: { error: "문서를 읽을 수 없습니다. 파일이 손상되었는지 확인해주세요." } };
   }
 
   const provider = getEmailProvider();

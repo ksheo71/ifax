@@ -39,6 +39,15 @@ describe("handleSend — email channel", () => {
     const res = await handleSend(form({ channel: "email", to: "a@b.com", mode: "text", text: "hi", subject: "x".repeat(201) }));
     expect(res.status).toBe(400);
   });
+  it("returns 400 (not 500) for a malformed/corrupt PDF file", async () => {
+    const res = await handleSend(
+      form(
+        { channel: "email", to: "a@b.com", mode: "file" },
+        { name: "broken.pdf", type: "application/pdf", bytes: new TextEncoder().encode("not a pdf") }
+      )
+    );
+    expect(res.status).toBe(400);
+  });
 });
 
 describe("handleSend — unknown channel", () => {
