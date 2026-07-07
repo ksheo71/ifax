@@ -1,9 +1,9 @@
-import { FaxForm } from "@/components/FaxForm";
+import { SendForm } from "@/components/SendForm";
 
 export default function Home() {
   return (
     <main>
-      <FaxForm />
+      <SendForm />
     </main>
   );
 }
