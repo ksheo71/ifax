@@ -1,4 +1,4 @@
-export const MAX_FILE_BYTES = 10 * 1024 * 1024;
+export const MAX_FILE_BYTES = 100 * 1024 * 1024;
 export const MAX_TEXT_LENGTH = 50000;
 export const ALLOWED_MIME = ["application/pdf", "image/jpeg", "image/png"] as const;
 
@@ -24,7 +24,7 @@ export function validateFile(
     return { ok: false, error: "PDF, JPG, PNG 파일만 보낼 수 있습니다." };
   }
   if (file.size > MAX_FILE_BYTES) {
-    return { ok: false, error: "파일 용량은 최대 10MB까지 가능합니다." };
+    return { ok: false, error: "파일 용량은 최대 100MB까지 가능합니다." };
   }
   return { ok: true };
 }
@@ -32,7 +32,7 @@ export function validateFile(
 export const MAX_SUBJECT_LENGTH = 200;
 export const MAX_MESSAGE_LENGTH = 2000;
 export const MAX_EMAIL_PAGES = 20;
-export const MAX_EMAIL_ATTACHMENT_BYTES = 20 * 1024 * 1024;
+export const MAX_EMAIL_ATTACHMENT_BYTES = 100 * 1024 * 1024;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

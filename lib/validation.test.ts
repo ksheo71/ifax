@@ -28,11 +28,14 @@ describe("validateFile", () => {
   it("accepts pdf under limit", () => {
     expect(validateFile({ type: "application/pdf", size: 1000 })).toEqual({ ok: true });
   });
+  it("accepts a large file up to 100MB", () => {
+    expect(validateFile({ type: "application/pdf", size: 100 * 1024 * 1024 })).toEqual({ ok: true });
+  });
   it("rejects disallowed type", () => {
     expect(validateFile({ type: "text/plain", size: 1000 }).ok).toBe(false);
   });
   it("rejects oversize", () => {
-    expect(validateFile({ type: "application/pdf", size: 11 * 1024 * 1024 }).ok).toBe(false);
+    expect(validateFile({ type: "application/pdf", size: 101 * 1024 * 1024 }).ok).toBe(false);
   });
 });
 
@@ -66,6 +69,6 @@ describe("email constants", () => {
     expect(MAX_SUBJECT_LENGTH).toBe(200);
     expect(MAX_MESSAGE_LENGTH).toBe(2000);
     expect(MAX_EMAIL_PAGES).toBe(20);
-    expect(MAX_EMAIL_ATTACHMENT_BYTES).toBe(20 * 1024 * 1024);
+    expect(MAX_EMAIL_ATTACHMENT_BYTES).toBe(100 * 1024 * 1024);
   });
 });
