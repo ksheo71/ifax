@@ -29,6 +29,8 @@ COPY --from=build /app/.next/standalone ./
 COPY --from=build /app/.next/static ./.next/static
 # 텍스트→PDF 변환에 필요한 한글 폰트. 런타임에 process.cwd()/assets/fonts 에서 읽는다.
 COPY --from=build /app/assets ./assets
+# PWA 아이콘 등 public 정적 자산. standalone 출력엔 public 이 포함되지 않아 명시 복사.
+COPY --from=build /app/public ./public
 # native 모듈(@napi-rs/canvas)과 pdf-to-img/pdfjs 런타임 보장:
 # standalone 트레이싱이 native .node 바이너리를 놓칠 수 있어 명시적으로 덮어쓴다.
 COPY --from=build /app/node_modules/@napi-rs ./node_modules/@napi-rs
