@@ -16,7 +16,11 @@ const input: EmailSendInput = {
   attachment: { filename: "d.pdf", content: Buffer.from("orig"), contentType: "application/pdf" },
 };
 
-beforeEach(() => sendMock.mockReset());
+beforeEach(() => {
+  sendMock.mockReset();
+  // failure paths log via console.error; keep test output pristine
+  vi.spyOn(console, "error").mockImplementation(() => {});
+});
 
 describe("ResendProvider", () => {
   it("sends with inline images (content_id) + original attachment and returns success", async () => {

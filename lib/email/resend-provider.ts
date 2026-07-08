@@ -33,9 +33,13 @@ export class ResendProvider implements EmailProvider {
         html,
         attachments,
       });
-      if (error) return { status: "failed", reason: error.message };
+      if (error) {
+        console.error("[resend] send failed:", JSON.stringify(error), "from:", this.from, "to:", input.to);
+        return { status: "failed", reason: error.message };
+      }
       return { status: "success" };
     } catch (e) {
+      console.error("[resend] send threw:", e, "from:", this.from, "to:", input.to);
       return { status: "failed", reason: e instanceof Error ? e.message : "이메일 발송 실패" };
     }
   }
