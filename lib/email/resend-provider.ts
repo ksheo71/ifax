@@ -17,7 +17,9 @@ export class ResendProvider implements EmailProvider {
       ...inlineImages.map((im) => ({
         filename: im.filename,
         content: im.content,
-        content_id: im.cid,
+        // Resend SDK expects camelCase `contentId`; it maps to the API's content_id
+        // and marks the attachment inline so `cid:<id>` in the HTML renders in-body.
+        contentId: im.cid,
       })),
       {
         filename: input.attachment.filename,

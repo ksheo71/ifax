@@ -33,9 +33,9 @@ describe("ResendProvider", () => {
     expect(arg.subject).toBe("제목");
     // 2 inline + 1 original
     expect(arg.attachments).toHaveLength(3);
-    expect(arg.attachments[0].content_id).toBe("page-1");
-    expect(arg.attachments[1].content_id).toBe("page-2");
-    expect(arg.attachments[2].content_id).toBeUndefined();
+    expect(arg.attachments[0].contentId).toBe("page-1");
+    expect(arg.attachments[1].contentId).toBe("page-2");
+    expect(arg.attachments[2].contentId).toBeUndefined();
     expect(arg.attachments[2].filename).toBe("d.pdf");
   });
 
